@@ -1,12 +1,14 @@
-# IVISA — Vitrine: Kanban SISVISA 3.5 e Correção de Bugs
+# SISVISA 3.5 no IVISA-Rio — os chamados de manutenção que eu atendia
 
-> **Vitrine pública de apresentação profissional. Não contém código de produção nem dado identificável de requerentes, servidores ou estabelecimentos. As evidências do Trello abaixo são recortes reais do quadro de manutenção, com os identificadores sensíveis ocultados.**
+> Prints do quadro de manutenção do Trello, com os dados sensíveis ocultados. Não tem código de produção nem dado de requerente, servidor ou estabelecimento.
 
-![Capa da vitrine SISVISA 3.5](imagens/capa.svg)
+![Cards do Trello de manutenção do SISVISA 3.5: scripts SQL para licenças manuais](imagens/trello-sisvisa-01-sql-e-scripts.jpg)
 
-**Sustentação, análise de incidentes e correção de bugs do SISVISA 3.5** — sistema de licenciamento sanitário usado pela Vigilância Sanitária do Rio de Janeiro (IVISA-Rio), no período de **jul/2023 a fev/2025** (Rio Saúde / IVISA-Rio).
+*Print do quadro de manutenção: scripts para inserir no banco as licenças que tinham sido criadas à mão.*
 
-Meu papel não foi “desenvolver o sistema inteiro”: foi **manter um sistema regulado, crítico e em produção funcionando** — lendo chamados reais do suporte, investigando a causa no banco de dados e nas regras de negócio, corrigindo dados e fluxos com script validado, apoiando homologação e acompanhando a entrada em produção sem travar quem precisava da licença sanitária.
+Eu trabalhava na sustentação do **SISVISA 3.5**, o sistema de licenciamento sanitário do Rio (IVISA-Rio), pela Rio Saúde, de **julho de 2023 a fevereiro de 2025**.
+
+Eu não desenvolvi o sistema inteiro. Meu trabalho era **manter o sistema funcionando em produção**: o suporte abria o chamado, ele virava um card no Trello e eu pegava daí — lia o relato, conferia no banco o que tinha acontecido, corrigia, testava em homologação e só então mandava para produção, sem travar quem precisava da licença.
 
 **Portfólio:** https://tsmarcio.github.io/powerbi-portfolio/ · **LinkedIn:** https://www.linkedin.com/in/m%C3%A1rcio-teles-63191387/
 
@@ -18,7 +20,7 @@ SQL Server · Trello (Kanban) · análise de logs e de banco de dados · scripts
 
 SQL (T-SQL) · leitura e análise de código de aplicação e de regras de negócio · Markdown (documentação)
 
-## O que eu fazia, em impacto
+## O que eu fazia no dia a dia
 
 - **Investigava incidentes de licenciamento sanitário** vindos do suporte: erro ao outorgar inscrição, licença paga e não liberada, ausência da opção de novo requerimento, erro 500 ao imprimir/validar licença, cancelamento bloqueado e divergências de cadastro.
 - **Diagnosticava no banco de dados (SQL Server)** antes de mexer: conferia status do requerimento, histórico da licença, apropriação do pagamento, vínculos entre requerente/outorgado/estabelecimento e registros duplicados ou “lixo” (rascunhos sem protocolo).
@@ -29,9 +31,9 @@ SQL (T-SQL) · leitura e análise de código de aplicação e de regras de negó
 - **Comunicava com suporte, gestão e IPLAN**: traduzia o problema técnico para a área usuária, pedia evidência quando faltava, abria chamado externo quando a correção dependia de outro órgão/sistema e acompanhava até a resposta.
 - **Produzia relatórios e indicadores para a gestão**, incluindo páginas/relatórios de eventos com filtro por data e levantamentos de erros e demandas para amostragem.
 
-## Como eu lia um card e conduzia até produção
+## Como um chamado andava, do suporte até a produção
 
-![Fluxo Kanban de sustentação](imagens/fluxo-kanban.svg)
+![Como um chamado andava no Trello de manutenção do SISVISA 3.5](imagens/fluxo-kanban.svg)
 
 1. **Entender o relato** — separar sintoma (“não consigo outorgar”), contexto (tipo de licença, prazo, pagamento) e impacto para o requerente/fiscal.
 2. **Reproduzir e conferir no banco** — status, datas de concessão/vigência, histórico, pagamento apropriado, duplicidades e vínculos. Sem evidência, não há correção.
@@ -43,45 +45,45 @@ SQL (T-SQL) · leitura e análise de código de aplicação e de regras de negó
 
 Detalhes: [Fluxo Kanban](docs/02-fluxo-kanban.md) · [Cases anonimizados](docs/04-cases-anonimizados.md)
 
-## Evidências do Trello — fluxograma e o que era feito no quadro
+## Os prints do quadro
 
-### Fluxograma do trabalho no Kanban
+### Como o chamado andava no Trello
 
 ![Fluxograma Kanban de sustentação do SISVISA 3.5: Backlog, Desenvolvimento, Homologação, Fase de Teste, Revisão de código e Concluído, com abertura de chamados IPLAN](imagens/fluxo-kanban.svg)
 
-*Fluxograma de evidência do método: cada relato do suporte entrava no Backlog, era diagnosticado e corrigido em Desenvolvimento, validado em Homologação e na Fase de Teste, passava por Revisão de código e só então era Concluído, com retorno ao suporte. Quando a correção dependia de outro órgão ou sistema, abria-se chamado IPLAN sem perder o card de vista.*
+*Cada relato do suporte entrava no Backlog, era diagnosticado e corrigido em Desenvolvimento, validado em Homologação e na Fase de Teste, passava por Revisão de código e só então era Concluído, com retorno ao suporte. Quando a correção dependia de outro órgão ou sistema, abria-se chamado IPLAN sem perder o card de vista.*
 
-### 1. Banco de dados e scripts
+### 1. Scripts SQL para licenças manuais
 
-![Prints reais do Trello SISVISA 3.5 — banco de dados e scripts SQL](imagens/prints-trello-01-sql-e-scripts.jpg)
+![Cards do Trello: banco de dados e scripts SQL](imagens/trello-sisvisa-01-sql-e-scripts.jpg)
 
-*O que era feito: tratativa de dados para relatório de eventos em SQL Server de produção, scripts de inserção de licenças criadas manualmente nas tabelas de histórico de licença e de requerimento de autodeclaração, validação de licenças manuais e de inscrições duplicadas, verificação dos scripts em desenvolvimento e agendamento da execução em produção.*
+*tratativa de dados para relatório de eventos em SQL Server de produção, scripts de inserção de licenças criadas manualmente nas tabelas de histórico de licença e de requerimento de autodeclaração, validação de licenças manuais e de inscrições duplicadas, verificação dos scripts em desenvolvimento e agendamento da execução em produção.*
 
-### 2. Diagnósticos registrados
+### 2. Quando o problema era em lote
 
-![Prints reais do Trello SISVISA 3.5 — diagnósticos registrados](imagens/prints-trello-02-diagnosticos.jpg)
+![Cards do Trello: diagnósticos registrados](imagens/trello-sisvisa-02-diagnosticos.jpg)
 
-*O que era feito: localização da causa raiz em lote — erro de indeferimento SICOP de 1.856 inscrições com query de identificação, 111 inscrições com apropriação afetada pelo fim de semana de carnaval, 54 boletos pagos e apropriados sem baixa, e verificação no banco de pagamentos não apropriados.*
+*localização da causa raiz em lote — erro de indeferimento SICOP de 1.856 inscrições com query de identificação, 111 inscrições com apropriação afetada pelo fim de semana de carnaval, 54 boletos pagos e apropriados sem baixa, e verificação no banco de pagamentos não apropriados.*
 
-### 3. Sustentação e regras de negócio
+### 3. Regra de negócio no dia a dia
 
-![Prints reais do Trello SISVISA 3.5 — sustentação e regras de negócio](imagens/prints-trello-03-sustentacao.jpg)
+![Cards do Trello: sustentação e regras de negócio](imagens/trello-sisvisa-03-sustentacao.jpg)
 
-*O que era feito: alteração da numeração POA do registro REPA em produção, investigação de log do sistema, conferência de pagamento de LSAT não liberada para impressão, classificação de complexidade e risco divergente na licença, erro 500 ao imprimir LSAT deferida e fluxo de inspeção/fiscalização que não encaminhava a ordem de serviço para “Consultar OS Concluída”.*
+*alteração da numeração POA do registro REPA em produção, investigação de log do sistema, conferência de pagamento de LSAT não liberada para impressão, classificação de complexidade e risco divergente na licença, erro 500 ao imprimir LSAT deferida e fluxo de inspeção/fiscalização que não encaminhava a ordem de serviço para “Consultar OS Concluída”.*
 
-### 4. Relatórios e indicadores
+### 4. Relatórios que eu fazia
 
-![Prints reais do Trello SISVISA 3.5 — relatórios e indicadores KPI](imagens/prints-trello-04-relatorios-kpi.jpg)
+![Cards do Trello: relatórios e indicadores KPI](imagens/trello-sisvisa-04-relatorios-kpi.jpg)
 
-*O que era feito: criação de páginas de KPI de eventos com filtro por data, organizador, fornecedor e sem LSAT; manipulação de dados e correção das queries do relatório de eventos; relatório com informações do SINAE; levantamento de erros e demandas do SISVISA 3.5 para a Presidência; e relatório SQL para o SisCursos.*
+*criação de páginas de KPI de eventos com filtro por data, organizador, fornecedor e sem LSAT; manipulação de dados e correção das queries do relatório de eventos; relatório com informações do SINAE; levantamento de erros e demandas do SISVISA 3.5 para a Presidência; e relatório SQL para o SisCursos.*
 
-### 5. Gestão de demandas e entregas
+### 5. Organização do trabalho
 
-![Prints reais do Trello SISVISA 3.5 — gestão de demandas e entregas](imagens/prints-trello-05-gestao-de-demandas.jpg)
+![Cards do Trello: gestão de demandas e entregas](imagens/trello-sisvisa-05-gestao-de-demandas.jpg)
 
-*O que era feito: criação e manutenção das atividades DEV no Trello a partir dos chamados do suporte, análise e configuração de sistema de tickets, homologação do REPA Automático, verificação de scripts em desenvolvimento, tratativa de dados em produção e abertura de chamados IPLAN.*
+*criação e manutenção das atividades DEV no Trello a partir dos chamados do suporte, análise e configuração de sistema de tickets, homologação do REPA Automático, verificação de scripts em desenvolvimento, tratativa de dados em produção e abertura de chamados IPLAN.*
 
-## Categorias de bugs que eu tratava
+## Os problemas que mais apareciam
 
 ![Categorias de bugs](imagens/categorias-de-bugs.svg)
 
@@ -101,9 +103,9 @@ Detalhes: [Fluxo Kanban](docs/02-fluxo-kanban.md) · [Cases anonimizados](docs/0
 
 Tabela completa: [Categorias de bugs](docs/03-categorias-de-bugs.md)
 
-## Números que aparecem no quadro (agregados verificáveis)
+## Números que ficaram registrados no quadro
 
-Estes são **agregados registrados nos cards de manutenção**, não métricas inventadas de desempenho pessoal:
+São os números que estavam escritos nos próprios cards:
 
 - **1.856 inscrições municipais** em erro localizado de indeferimento via SICOP — query feita, erro encontrado e encaminhamento ao setor responsável (30/05/2024).
 - **111 inscrições** com valores não apropriados corretamente porque a data de pagamento caiu no fim de semana de carnaval.
@@ -113,7 +115,7 @@ Estes são **agregados registrados nos cards de manutenção**, não métricas i
 
 Contexto e limites desses números: [Métricas e resultados](docs/07-metricas-e-resultados.md)
 
-## Competências que um recrutador procura — e onde elas aparecem aqui
+## O que esse trabalho me deu de experiência
 
 - **Sustentação N2/N3 de sistema crítico em produção** — triagem, priorização por impacto e correção sem parar a operação.
 - **SQL Server / T-SQL** — diagnóstico, queries de identificação em lote, scripts de correção validados e relatórios.
@@ -124,9 +126,9 @@ Contexto e limites desses números: [Métricas e resultados](docs/07-metricas-e-
 - **Homologação e mudança segura** — desenvolvimento → teste → revisão → produção agendada.
 - **Comunicação com suporte, gestão e órgãos externos** — retorno claro, pedido de evidência e acompanhamento.
 
-## Como esta vitrine foi organizada
+## Como organizei este material
 
-O material original era um quadro de manutenção com centenas de relatos individuais. Para virar portfólio sem expor ninguém, ele foi reorganizado por **competência e padrão de problema**, não por pessoa ou processo:
+O quadro original tinha centenas de relatos individuais. Para mostrar o trabalho sem expor ninguém, organizei por **tipo de problema**, não por pessoa ou processo:
 
 - [01 — Contexto e papel](docs/01-contexto-e-papel.md)
 - [02 — Fluxo Kanban](docs/02-fluxo-kanban.md)
@@ -138,9 +140,9 @@ O material original era um quadro de manutenção com centenas de relatos indivi
 - [Exemplos demonstrativos de consultas de diagnóstico](exemplos/consultas-de-diagnostico.sql)
 - [Boas práticas (9 documentos)](docs/boas-praticas/00-README.md)
 
-## Sanitização e LGPD
+## Sobre os dados nos prints
 
-Esta vitrine publica apenas **recortes tratados do quadro, com os identificadores sensíveis ocultados**, e sem nomes de requerentes ou servidores, números de processo, documentos, razões sociais, guias de pagamento ou links internos. Os cases são descritos por padrão de problema e por agregados. As consultas SQL são **demonstrativas e genéricas**, apenas para mostrar o raciocínio de diagnóstico — não são scripts de produção. Quando um card apenas relatava o problema, o texto aqui fala em investigação/diagnóstico, sem afirmar uma resolução que o material não comprova.
+Aqui só entram **recortes do quadro com os dados sensíveis ocultados**: sem nome de requerente ou servidor, número de processo, documento, razão social, guia de pagamento ou link interno. Os cases são descritos por padrão de problema e por agregados. As consultas SQL são **demonstrativas e genéricas**, apenas para mostrar o raciocínio de diagnóstico — não são scripts de produção. Quando um card apenas relatava o problema, o texto aqui fala em investigação/diagnóstico, sem afirmar uma resolução que o material não comprova.
 
 ## Autor
 
@@ -148,4 +150,4 @@ Esta vitrine publica apenas **recortes tratados do quadro, com os identificadore
 
 Portfólio: https://tsmarcio.github.io/powerbi-portfolio/ · LinkedIn: https://www.linkedin.com/in/m%C3%A1rcio-teles-63191387/
 
-*Sem licença definida: vitrine de apresentação profissional; o conteúdo não autoriza uso de código, dados ou material interno de terceiros.*
+*Sem licença definida: material de apresentação profissional; não autoriza uso de código, dados ou material interno de terceiros.*
