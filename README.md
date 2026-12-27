@@ -1,6 +1,6 @@
 # IVISA — Vitrine: Kanban SISVISA 3.5 e Correção de Bugs
 
-> **Vitrine pública e anonimizada de apresentação profissional. Não contém código de produção, prints originais, nomes, inscrições, processos ou qualquer dado identificável de requerentes, servidores ou estabelecimentos.**
+> **Vitrine pública de apresentação profissional. Não contém código de produção nem dado identificável de requerentes, servidores ou estabelecimentos. As evidências do Trello abaixo são recortes reais do quadro de manutenção, com os identificadores sensíveis ocultados.**
 
 ![Capa da vitrine SISVISA 3.5](imagens/capa.svg)
 
@@ -42,6 +42,44 @@ SQL (T-SQL) · leitura e análise de código de aplicação e de regras de negó
 7. **Fechar o ciclo com o suporte** — retorno claro: resolvido, aguardando resposta, em monitoramento ou encaminhado.
 
 Detalhes: [Fluxo Kanban](docs/02-fluxo-kanban.md) · [Cases anonimizados](docs/04-cases-anonimizados.md)
+
+## Evidências do Trello — fluxograma e o que era feito no quadro
+
+### Fluxograma do trabalho no Kanban
+
+![Fluxograma Kanban de sustentação do SISVISA 3.5: Backlog, Desenvolvimento, Homologação, Fase de Teste, Revisão de código e Concluído, com abertura de chamados IPLAN](imagens/fluxo-kanban.svg)
+
+*Fluxograma de evidência do método: cada relato do suporte entrava no Backlog, era diagnosticado e corrigido em Desenvolvimento, validado em Homologação e na Fase de Teste, passava por Revisão de código e só então era Concluído, com retorno ao suporte. Quando a correção dependia de outro órgão ou sistema, abria-se chamado IPLAN sem perder o card de vista.*
+
+### 1. Banco de dados e scripts
+
+![Prints reais do Trello SISVISA 3.5 — banco de dados e scripts SQL](imagens/prints-trello-01-sql-e-scripts.jpg)
+
+*O que era feito: tratativa de dados para relatório de eventos em SQL Server de produção, scripts de inserção de licenças criadas manualmente nas tabelas de histórico de licença e de requerimento de autodeclaração, validação de licenças manuais e de inscrições duplicadas, verificação dos scripts em desenvolvimento e agendamento da execução em produção.*
+
+### 2. Diagnósticos registrados
+
+![Prints reais do Trello SISVISA 3.5 — diagnósticos registrados](imagens/prints-trello-02-diagnosticos.jpg)
+
+*O que era feito: localização da causa raiz em lote — erro de indeferimento SICOP de 1.856 inscrições com query de identificação, 111 inscrições com apropriação afetada pelo fim de semana de carnaval, 54 boletos pagos e apropriados sem baixa, e verificação no banco de pagamentos não apropriados.*
+
+### 3. Sustentação e regras de negócio
+
+![Prints reais do Trello SISVISA 3.5 — sustentação e regras de negócio](imagens/prints-trello-03-sustentacao.jpg)
+
+*O que era feito: alteração da numeração POA do registro REPA em produção, investigação de log do sistema, conferência de pagamento de LSAT não liberada para impressão, classificação de complexidade e risco divergente na licença, erro 500 ao imprimir LSAT deferida e fluxo de inspeção/fiscalização que não encaminhava a ordem de serviço para “Consultar OS Concluída”.*
+
+### 4. Relatórios e indicadores
+
+![Prints reais do Trello SISVISA 3.5 — relatórios e indicadores KPI](imagens/prints-trello-04-relatorios-kpi.jpg)
+
+*O que era feito: criação de páginas de KPI de eventos com filtro por data, organizador, fornecedor e sem LSAT; manipulação de dados e correção das queries do relatório de eventos; relatório com informações do SINAE; levantamento de erros e demandas do SISVISA 3.5 para a Presidência; e relatório SQL para o SisCursos.*
+
+### 5. Gestão de demandas e entregas
+
+![Prints reais do Trello SISVISA 3.5 — gestão de demandas e entregas](imagens/prints-trello-05-gestao-de-demandas.jpg)
+
+*O que era feito: criação e manutenção das atividades DEV no Trello a partir dos chamados do suporte, análise e configuração de sistema de tickets, homologação do REPA Automático, verificação de scripts em desenvolvimento, tratativa de dados em produção e abertura de chamados IPLAN.*
 
 ## Categorias de bugs que eu tratava
 
@@ -102,7 +140,7 @@ O material original era um quadro de manutenção com centenas de relatos indivi
 
 ## Sanitização e LGPD
 
-Esta vitrine foi construída **sem publicar as imagens originais do quadro** e sem nomes de requerentes ou servidores, inscrições municipais, números de processo, documentos, razões sociais, guias de pagamento, links internos ou qualquer identificador. Os cases são descritos por padrão de problema e por agregados. As consultas SQL são **demonstrativas e genéricas**, apenas para mostrar o raciocínio de diagnóstico — não são scripts de produção. Quando um card apenas relatava o problema, o texto aqui fala em investigação/diagnóstico, sem afirmar uma resolução que o material não comprova.
+Esta vitrine publica apenas **recortes tratados do quadro, com os identificadores sensíveis ocultados**, e sem nomes de requerentes ou servidores, números de processo, documentos, razões sociais, guias de pagamento ou links internos. Os cases são descritos por padrão de problema e por agregados. As consultas SQL são **demonstrativas e genéricas**, apenas para mostrar o raciocínio de diagnóstico — não são scripts de produção. Quando um card apenas relatava o problema, o texto aqui fala em investigação/diagnóstico, sem afirmar uma resolução que o material não comprova.
 
 ## Autor
 
