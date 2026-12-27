@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Fluxo Kanban de sustentação do SISVISA">
+  <rect width="1200" height="360" fill="#ffffff"/>
+  <text x="40" y="52" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#0b2a4a">Fluxo Kanban de sustentação</text>
+  <text x="40" y="88" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#44566b">Do relato do suporte à produção validada — com retorno em cada etapa</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" text-anchor="middle">
+    <g><rect x="30" y="140" width="150" height="110" rx="14" fill="#e8eef5"/><text x="105" y="188" fill="#0b2a4a">Backlog</text><text x="105" y="218" font-size="15" font-weight="normal" fill="#44566b">triagem</text></g>
+    <text x="192" y="205" fill="#0b2a4a">›</text>
+    <g><rect x="210" y="140" width="170" height="110" rx="14" fill="#dbeafe"/><text x="295" y="188" fill="#0b2a4a">Desenvolvimento</text><text x="295" y="218" font-size="15" font-weight="normal" fill="#44566b">diagnóstico + correção</text></g>
+    <text x="392" y="205" fill="#0b2a4a">›</text>
+    <g><rect x="410" y="140" width="160" height="110" rx="14" fill="#fef3c7"/><text x="490" y="188" fill="#0b2a4a">Homologação</text><text x="490" y="218" font-size="15" font-weight="normal" fill="#44566b">validação</text></g>
+    <text x="582" y="205" fill="#0b2a4a">›</text>
+    <g><rect x="600" y="140" width="150" height="110" rx="14" fill="#fef3c7"/><text x="675" y="188" fill="#0b2a4a">Fase de Teste</text><text x="675" y="218" font-size="15" font-weight="normal" fill="#44566b">evidência</text></g>
+    <text x="762" y="205" fill="#0b2a4a">›</text>
+    <g><rect x="780" y="140" width="170" height="110" rx="14" fill="#ede9fe"/><text x="865" y="188" fill="#0b2a4a">Revisão de código</text><text x="865" y="218" font-size="15" font-weight="normal" fill="#44566b">antes de produção</text></g>
+    <text x="962" y="205" fill="#0b2a4a">›</text>
+    <g><rect x="980" y="140" width="180" height="110" rx="14" fill="#dcfce7"/><text x="1070" y="188" fill="#14532d">Concluído</text><text x="1070" y="218" font-size="15" font-weight="normal" fill="#44566b">retorno ao suporte</text></g>
+  </g>
+  <rect x="30" y="285" width="1130" height="48" rx="12" fill="#0b2a4a"/>
+  <text x="595" y="316" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#ffffff">Dependência externa? Abertura e acompanhamento de chamados IPLAN, sem perder o card de vista.</text>
+</svg>

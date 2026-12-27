@@ -1,0 +1,11 @@
+# Vitrine pública anonimizada: nunca versionar material original ou identificável
+*.jpg
+*.jpeg
+*.png
+*.pdf
+*.xlsx
+*.csv
+.env
+*.env
+*secret*
+*credencial*

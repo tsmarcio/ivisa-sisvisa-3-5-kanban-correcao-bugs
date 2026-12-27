@@ -1,0 +1,22 @@
+# 03 — Categorias de bugs
+
+Agrupamento por padrão de problema. Nenhum caso individual é identificado.
+
+| # | Categoria | Sintoma típico | Hipóteses que eu testava | Correção/encaminhamento típico |
+|---|---|---|---|---|
+| 1 | **Outorga de inscrição** | Erro ao outorgar uma ou várias inscrições; “outorga está expirada”; outorgado não aparece após deferimento | Vigência da licença do outorgante, mesma atividade/endereço, inscrição ativa sem licença/outorga anterior, regra de renovação aplicada a licença inicial | Diagnóstico de vínculo e datas; ajuste de dado/regra; retorno ao suporte com condição para nova tentativa |
+| 2 | **Pagamento DARM / SICOP** | Pagou no vencimento, mas foi indeferido e a licença não liberou; apropriou sem baixa; guia paga sem licença | Data de pagamento x vencimento/expiração do boleto, apropriação em fim de semana/feriado, duplicidade de pagamento, retorno do SICOP | Query de identificação em lote, conferência de apropriação/baixa, script validado ou encaminhamento ao setor responsável |
+| 3 | **Sem opção de novo requerimento** | Não aparece “novo requerimento de licenciamento”/autodeclaração/REPA | Rascunho “lixo” sem protocolo, requerimento em aberto, licença ativa que deveria estar expirada, cancelamento anterior sem liberar nova solicitação | Limpeza/indeferimento de rascunhos conforme regra, correção de status e orientação de novo fluxo |
+| 4 | **Erro 500, impressão e validação** | Erro ao imprimir licença deferida; link de validação retorna erro; atividades não aparecem na licença | Dados incompletos da licença, CEP/cadastro, atividades vinculadas, pré-condição de documento | Conferência no banco, correção cadastral/dado e reteste de impressão/validação |
+| 5 | **Cancelamento bloqueado (SICOP)** | Não consegue cancelar requerimento; justificativa de tramitação bloqueada | Status/guia no sistema de tramitação, requerimento já indeferido/novo em processamento | Registro da justificativa externa, chamado/encaminhamento e alternativa operacional ao suporte |
+| 6 | **Complexidade, risco e motor de cálculo** | Classificação na licença diferente da parametrizada; DARM gerado com regra errada | Regra de maior complexidade/maior risco, parâmetro de atividade, momento do cálculo | Comparar parâmetro x resultado, localizar divergência do motor e corrigir regra/dado |
+| 7 | **Licenças manuais e duplicidade** | Duas licenças ativas conflitando; licença manual concedida em contingência bloqueia novo requerimento; inscrições duplicadas em planilhas | Período de contingência/ataque, inserção manual sem histórico completo, duplicidade entre bases/planilhas | Validação de licenças manuais, scripts de inserção em histórico/autodeclaração, organização de planilha de duplicadas |
+| 8 | **Produto e documentos** | Pré-condição para salvar produto não satisfeita; não insere documentação de comunicado de fabricação | Requerente não cadastrado no identificador esperado, documento/protocolo divergente | Conferência cadastral e do comunicado; correção de vínculo ou orientação |
+| 9 | **CEP, endereço e vínculo** | CEP errado e atualização gera erro 500; endereço alterado em uma base e não no alvará; vínculo com outro estabelecimento | Divergência DIEF/SINAE/alvará, cadastro duplicado, regra de atualização | Atualização via banco quando autorizada/validada, correção de vínculo e conferência cruzada |
+| 10 | **REPA** | Sem opção de novo REPA; boleto zerado; numeração; REPA automático em homologação | Licenciamento anterior em análise, regra de renovação, numeração de registro | Homologação cuidadosa, ajuste de numeração/regra e bloqueio de release incompleto |
+| 11 | **Relatórios, KPI e gestão** | Relatório de eventos, números de erros/demandas, relatório por estabelecimento/atividade | Query incorreta, filtro por data, organizador/fornecedor/sem licença | Correção de queries, páginas de eventos com filtro e levantamento para amostragem |
+| 12 | **Cadastro e status** | Licença cancelada sem motivo aparente; sem tramitação; data de validade anterior à criação; concessão de renovação com data errada | Alteração em base externa, data de solicitação gravada como concessão, status não expirado | Investigação de histórico e datas, correção de status/data conforme regra de vigência |
+
+## Leitura de recrutador
+
+O padrão que se repete não é “um bug de tela”. É **integridade de dados + regra regulada + integração externa + prazo**. Resolver exige SQL, entendimento do negócio e comunicação — exatamente o perfil de sustentação sênior.

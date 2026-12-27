@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="Categorias de bugs do SISVISA 3.5">
+  <rect width="1200" height="520" fill="#f8fafc"/>
+  <text x="40" y="56" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#0b2a4a">Categorias de bugs tratadas na sustentação</text>
+  <text x="40" y="92" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#44566b">Agrupadas por padrão de problema — nunca por pessoa, estabelecimento ou processo</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold">
+    <g><rect x="40" y="130" width="350" height="86" rx="14" fill="#ffffff" stroke="#d7e0ea"/><text x="64" y="168" fill="#0b2a4a">Outorga de inscrição</text><text x="64" y="196" font-size="16" font-weight="normal" fill="#44566b">vínculo, vigência e expiração</text></g>
+    <g><rect x="425" y="130" width="350" height="86" rx="14" fill="#ffffff" stroke="#d7e0ea"/><text x="449" y="168" fill="#0b2a4a">Pagamento DARM / SICOP</text><text x="449" y="196" font-size="16" font-weight="normal" fill="#44566b">apropriação, baixa e indeferimento</text></g>
+    <g><rect x="810" y="130" width="350" height="86" rx="14" fill="#ffffff" stroke="#d7e0ea"/><text x="834" y="168" fill="#0b2a4a">Novo requerimento</text><text x="834" y="196" font-size="16" font-weight="normal" fill="#44566b">rascunho “lixo” e licença ativa</text></g>
+    <g><rect x="40" y="240" width="350" height="86" rx="14" fill="#ffffff" stroke="#d7e0ea"/><text x="64" y="278" fill="#0b2a4a">Erro 500 e impressão</text><text x="64" y="306" font-size="16" font-weight="normal" fill="#44566b">licença, validação e atividades</text></g>
+    <g><rect x="425" y="240" width="350" height="86" rx="14" fill="#ffffff" stroke="#d7e0ea"/><text x="449" y="278" fill="#0b2a4a">Complexidade e risco</text><text x="449" y="306" font-size="16" font-weight="normal" fill="#44566b">motor de cálculo e DARM</text></g>
+    <g><rect x="810" y="240" width="350" height="86" rx="14" fill="#ffffff" stroke="#d7e0ea"/><text x="834" y="278" fill="#0b2a4a">Licenças manuais</text><text x="834" y="306" font-size="16" font-weight="normal" fill="#44566b">duplicidade e contingência</text></g>
+    <g><rect x="40" y="350" width="350" height="86" rx="14" fill="#ffffff" stroke="#d7e0ea"/><text x="64" y="388" fill="#0b2a4a">Produto e documentos</text><text x="64" y="416" font-size="16" font-weight="normal" fill="#44566b">pré-condição e cadastro</text></g>
+    <g><rect x="425" y="350" width="350" height="86" rx="14" fill="#ffffff" stroke="#d7e0ea"/><text x="449" y="388" fill="#0b2a4a">CEP, endereço e vínculo</text><text x="449" y="416" font-size="16" font-weight="normal" fill="#44566b">DIEF, SINAE e alvará</text></g>
+    <g><rect x="810" y="350" width="350" height="86" rx="14" fill="#0b2a4a"/><text x="834" y="388" fill="#f5c518">REPA · Relatórios · KPI</text><text x="834" y="416" font-size="16" font-weight="normal" fill="#ffffff">homologação e gestão</text></g>
+  </g>
+  <text x="40" y="486" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#44566b">Cada categoria vira diagnóstico no banco, correção validada e retorno ao suporte.</text>
+</svg>
